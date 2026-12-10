@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MGSwitches | TC / TS Series Product Configurator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            mgs: {
+              navy: '#0f172a',
+              slate: '#1e293b',
+              steel: '#334155',
+              amber: '#f59e0b',
+              amberDark: '#d97706',
+              accent: '#ea580c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar & smooth transitions */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .option-card { transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1); }
+    .option-card:not(:disabled):hover { transform: translateY(-1px); }
+    @keyframes pulse-highlight {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pn-updated { animation: pulse-highlight 0.28s ease-out; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Industrial Navigation / Brand Header -->
+  <header class="bg-mgs-navy text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center font-mono font-extrabold text-slate-950 text-lg tracking-tighter shadow-inner shrink-0">
+          MGS
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-wide text-base sm:text-lg text-white truncate">MGSwitches</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              IP69K / 20A Heavy-Duty
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate" data-i18n="subtitle">TC / TS Series Environmentally Sealed Toggle Switch Configurator</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language Switcher & Reset -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="btn-reset" type="button" onclick="resetToCatalogExample()"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5"
+          title="Reset to Catalog Page 12 Example (1TC-L-1-7-E-K)">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden md:inline" data-i18n="resetBtn">Catalog Example</span>
+          <span class="md:hidden">Reset</span>
+        </button>
+
+        <!-- Language Switch -->
+        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700" role="group" aria-label="Language Switch">
+          <button type="button" id="lang-en" onclick="setLanguage('en')"
+            class="px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950">
+            EN
+          </button>
+          <button type="button" id="lang-zh" onclick="setLanguage('zh')"
+            class="px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-300 hover:text-white">
+            繁中
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub-banner with quick certification & catalog reference info -->
+  <div class="bg-slate-900 text-slate-300 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          UL 1054 &amp; UL 61058-1 (E251691)
+        </span>
+        <span class="text-slate-500">|</span>
+        <span>20A 6-30 Vdc / 20(8)A 125-250 Vac</span>
+        <span class="text-slate-500 hidden sm:inline">|</span>
+        <span class="hidden sm:inline" data-i18n="catalogRef">Based on MGSwitches Catalog p.9 &amp; p.12 Ordering Guide</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-slate-300 hover:text-white">
+          <input type="checkbox" id="toggle-blank-placeholder" onchange="renderAll()" class="rounded border-slate-600 bg-slate-800 text-amber-500 focus:ring-amber-500" />
+          <span data-i18n="showBlankSlots">Show [Blank] slots explicitly</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Interactive Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN: 7-Step Configuration Wizard + Optional Accessories (7 cols) -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- Validation / Rule Alert Banner (dynamically shown when auto-adjustments occur) -->
+        <div id="rule-notification" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-900 flex items-start gap-2.5 shadow-sm">
+          <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div class="flex-1" id="rule-notification-text"></div>
+          <button type="button" onclick="hideNotification()" class="text-amber-700 hover:text-amber-950 font-bold px-1">✕</button>
+        </div>
+
+        <!-- STEP 1: POLES -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">1</span>
+              <h2 class="font-bold text-slate-900 text-base" data-i18n="step1Title">Poles (Circuit Throw Count)</h2>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-1">Code: 1</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="options-poles"></div>
+        </section>
+
+        <!-- STEP 2: BASE STYLE -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">2</span>
+              <h2 class="font-bold text-slate-900 text-base" data-i18n="step2Title">Base Style</h2>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-2">Code: TC</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-base"></div>
+          <p id="base-note" class="mt-2.5 text-xs text-slate-500 hidden"></p>
+        </section>
+
+        <!-- STEP 3: LEVER TYPE -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">3</span>
+              <h2 class="font-bold text-slate-900 text-base" data-i18n="step3Title">Lever / Actuator Type</h2>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-3">Code: L</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" id="options-lever"></div>
+          <div id="rocker-callout" class="hidden mt-3 p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900">
+            <strong class="font-semibold">TC-R / TS-R Low-Profile Rocker (Catalog p.6):</strong>
+            <span data-i18n="rockerNote">Requires only a simplified Ø12 mm circular panel cutout instead of a rectangular cutout. IP69K rated.</span>
+          </div>
+        </section>
+
+        <!-- STEP 4: TERMINAL TYPE -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">4</span>
+              <h2 class="font-bold text-slate-900 text-base" data-i18n="step4Title">Terminal Style</h2>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-4">Code: 1</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-terminal"></div>
+        </section>
+
+        <!-- STEP 5: CIRCUIT CODE -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">5</span>
+              <h2 class="font-bold text-slate-900 text-base" data-i18n="step5Title">Circuit Code (Switching Function)</h2>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-5">Code: 7</span>
+          </div>
+
+          <!-- Legend for Circuit Table -->
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 mb-3 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70">
+            <span><strong class="text-slate-700">(ON)/(OFF)</strong> = <span data-i18n="legendMomentary">Momentary position</span></span>
+            <span><strong class="text-slate-700">NONE**</strong> = <span data-i18n="legendBlocked">Blocked position</span></span>
+            <span><strong class="text-slate-700">—</strong> = <span data-i18n="legendNoCenter">No center position (2-Pos)</span></span>
+            <span><strong class="text-amber-700">*</strong> = <span data-i18n="legendAltPinout">Same function, alternate terminal closure</span></span>
+          </div>
+
+          <!-- Interactive Circuit Code Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-slate-200 font-semibold">
+                  <th class="py-2.5 px-3 w-16 text-center" data-i18n="thCode">Code</th>
+                  <th class="py-2.5 px-3 text-center" data-i18n="thKeyway">Keyway / Flat Side</th>
+                  <th class="py-2.5 px-3 text-center" data-i18n="thCenter">Center</th>
+                  <th class="py-2.5 px-3 text-center" data-i18n="thOppKeyway">Opp. Keyway</th>
+                  <th class="py-2.5 px-3 hidden sm:table-cell" data-i18n="thAction">Action Summary</th>
+                </tr>
+              </thead>
+              <tbody id="options-circuit" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- STEP 6: PULL-TO-UNLOCK TYPE (Conditional on Lever = L) -->
+        <section id="section-ptu" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 transition-opacity">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">6</span>
+              <div>
+                <h2 class="font-bold text-slate-900 text-base" data-i18n="step6Title">Pull-to-Unlock Locking Pattern</h2>
+                <p class="text-xs text-slate-500" data-i18n="step6Sub">Catalog Page 9 (~2 mm pullout distance to unlock positions)</p>
+              </div>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-6">Code: E</span>
+          </div>
+
+          <!-- Inactive Notice when Lever != L -->
+          <div id="ptu-inactive-msg" class="hidden rounded-xl bg-slate-50 border border-dashed border-slate-300 p-4 text-xs text-slate-600 flex items-center justify-between gap-3">
+            <span data-i18n="ptuInactiveText">Only applicable when Step 3 Lever Type is set to "L — Pull-to-Unlock Lever". Currently omitted from part number.</span>
+            <button type="button" onclick="selectLever('L')" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800 transition">
+              <span data-i18n="switchToLBtn">Switch to Lever L</span>
+            </button>
+          </div>
+
+          <!-- Active PTU Grid -->
+          <div id="ptu-active-container">
+            <div class="mb-3 text-xs text-slate-600 bg-amber-50/70 border border-amber-200/80 rounded-lg px-3 py-2 flex items-center justify-between">
+              <span id="ptu-filter-status">Showing compatible locking types for Circuit Code 7</span>
+              <span class="font-mono text-[11px] text-amber-800 font-semibold">Keyway on Left</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="options-ptu"></div>
+          </div>
+        </section>
+
+        <!-- STEP 7: MOUNTING BUSHING TYPE -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-900 text-amber-400 font-mono text-xs font-bold flex items-center justify-center">7</span>
+              <div>
+                <h2 class="font-bold text-slate-900 text-base" data-i18n="step7Title">Mounting Bushing Type (15/32"-32 Thread)</h2>
+              </div>
+            </div>
+            <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600" id="badge-step-7">Code: K</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="options-bushing"></div>
+          <p class="mt-2.5 text-xs text-slate-500 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span data-i18n="bushingRuleNote">Catalog Page 12 Note: Zinc Alloy (K, D) and Flat Side (D) are currently only available in Single Pole (1P) switches.</span>
+          </p>
+        </section>
+
+        <!-- STEP 8 (OPTIONAL): SEALING BOOTS & PANEL ACCESSORIES (Page 10-11) -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-mono text-xs font-bold flex items-center justify-center">+</span>
+              <div>
+                <h2 class="font-bold text-slate-900 text-base" data-i18n="step8Title">Optional Sealing Boots &amp; Panel Accessories</h2>
+                <p class="text-xs text-slate-500" data-i18n="step8Sub">Catalog Pages 10–11 (Ordered as separate accessory line items for BOM / RFQ)</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="options-accessories"></div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY LIVE PART NUMBER BUILDER, SVG SCHEMATIC & RFQ (5 cols) -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
+
+        <!-- Live Part Number Card -->
+        <div class="bg-mgs-navy text-white rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
+          <div class="bg-slate-900/90 px-5 py-3 border-b border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span data-i18n="livePnHeader">Configured Part Number</span>
+            </span>
+            <span class="text-[11px] font-mono text-slate-400" id="pn-status-tag">VALID CONFIG</span>
+          </div>
+
+          <div class="p-5">
+            <!-- Big Monospace Part Number Output -->
+            <div id="part-number-box" class="bg-slate-950/90 border border-slate-700/80 rounded-xl p-4 text-center mb-4">
+              <div id="final-part-number" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-wider text-white select-all break-all">
+                1TC-L-1-7-E-K
+              </div>
+              <div id="part-number-breakdown" class="mt-3 flex flex-wrap justify-center gap-1.5 text-[11px] font-mono">
+                <!-- Dynamic segment pills injected here -->
+              </div>
+            </div>
+
+            <!-- Interactive SVG Switch Schematic Preview -->
+            <div class="bg-slate-900/70 rounded-xl border border-slate-800 p-3.5 mb-4 flex items-center gap-4">
+              <div class="w-28 h-32 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-center shrink-0 p-1" id="switch-svg-container">
+                <!-- Dynamic SVG rendered by JS -->
+              </div>
+              <div class="flex-1 min-w-0 text-xs space-y-1.5">
+                <div class="font-bold text-slate-200 text-sm truncate" id="preview-title">Single Pole Flat Base Switch</div>
+                <div class="text-slate-400 leading-relaxed" id="preview-desc">
+                  Pull-to-Unlock Lever, .250" QC Tab, Circuit 7 (ON)-OFF-(ON), Type E Lock, Zinc Keyway Bushing.
+                </div>
+                <div class="pt-1 flex flex-wrap gap-1.5">
+                  <span id="preview-ip-badge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-semibold">
+                    IP69K (µT55)
+                  </span>
+                  <span id="preview-cutout-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px]">
+                    Cutout: Ø12mm + Key
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+              <button type="button" onclick="copyPartNumber()"
+                class="py-2.5 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/10">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span data-i18n="copyPnBtn">Copy Part No.</span>
+              </button>
+
+              <button type="button" onclick="copyFullSpec()"
+                class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm border border-slate-700 transition flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 text-slate-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span data-i18n="copyBomBtn">Copy BOM Spec</span>
+              </button>
+            </div>
+
+            <button type="button" onclick="openRfqEmail()"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="rfqBtn">Request Quote via Email (RFQ)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Configured Specification Summary Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5">
+          <h3 class="font-bold text-slate-900 text-sm mb-3 flex items-center justify-between">
+            <span data-i18n="specSummaryTitle">Configuration &amp; Technical Specifications</span>
+            <span class="text-[11px] font-normal text-slate-400">Catalog p.4 / p.12</span>
+          </h3>
+
+          <!-- Dynamic Selected Configuration Table -->
+          <dl class="divide-y divide-slate-100 text-xs mb-4" id="configured-summary-list">
+            <!-- Populated by JS -->
+          </dl>
+
+          <!-- Selected Accessories List (if any) -->
+          <div id="selected-accessories-box" class="hidden mb-4 p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs">
+            <div class="font-bold text-amber-950 mb-1" data-i18n="selectedAccHeader">Selected Optional Accessories:</div>
+            <ul id="selected-accessories-list" class="list-disc list-inside text-amber-900 space-y-0.5 font-mono"></ul>
+          </div>
+
+          <!-- Standard TC/TS Technical Specs (Catalog Page 4) -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 text-[11px] text-slate-600 space-y-1.5">
+            <div class="font-bold text-slate-800 text-xs mb-1" data-i18n="stdSpecsTitle">Standard Electrical &amp; Environmental Ratings</div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="specRatingLabel">Electrical Rating:</span>
+              <span class="font-medium text-slate-800 text-right">20A 6-30 Vdc / 20(8)A 125-250 Vac</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="specIpLabel">Ingress Protection:</span>
+              <span class="font-medium text-slate-800 text-right">IP69K (µT55) / IP40 (µT125/55)</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="specTempLabel">Operating Temp:</span>
+              <span class="font-medium text-slate-800 text-right">-30°C to +85°C</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="specLifeLabel">Service Life:</span>
+              <span class="font-medium text-slate-800 text-right">100,000 Mech. / 30,000 Elec. ops</span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500" data-i18n="specCertLabel">Certifications:</span>
+              <span class="font-medium text-slate-800 text-right">UL 1054, UL 61058-1, IEC 60068, ASTM B117</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (Catalog Page 13) -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <span class="font-bold text-slate-800">Meggis Enterprise Co., Ltd. (MGSwitches)</span> —
+        <span>100 Zhenyi Street, Yongkang District, Tainan City 71071, Taiwan</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Tel: +886-6-2321101</span>
+        <a href="mailto:support@mgswitches.com" class="text-amber-600 hover:underline font-medium">support@mgswitches.com</a>
+        <a href="https://www.mgswitches.com" target="_blank" rel="noopener" class="text-slate-700 hover:underline font-medium">www.mgswitches.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-medium">
+      <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">✓</span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Hidden textarea fallback for reliable clipboard copy inside iframes -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // 1. CATALOG DATA DEFINITIONS (MGSwitches Catalog Pages 4, 5, 6, 9, 10-12)
+    // =========================================================================
+
+    const I18N = {
+      en: {
+        subtitle: "TC / TS Series Environmentally Sealed Toggle Switch Configurator",
+        resetBtn: "Catalog Example",
+        catalogRef: "Based on MGSwitches Catalog p.9 & p.12 Ordering Guide",
+        showBlankSlots: "Show [Blank] slots explicitly",
+        step1Title: "Poles (Circuit Throw Count)",
+        step2Title: "Base Style",
+        step3Title: "Lever / Actuator Type",
+        rockerNote: "Requires only a simplified Ø12 mm circular panel cutout instead of a rectangular cutout. IP69K rated.",
+        step4Title: "Terminal Style",
+        step5Title: "Circuit Code (Switching Function)",
+        legendMomentary: "Momentary position",
+        legendBlocked: "Blocked position",
+        legendNoCenter: "No center position (2-Pos)",
+        legendAltPinout: "Same function, alternate terminal closure",
+        thCode: "Code",
+        thKeyway: "Keyway / Flat Side",
+        thCenter: "Center",
+        thOppKeyway: "Opp. Keyway",
+        thAction: "Action Summary",
+        step6Title: "Pull-to-Unlock Locking Pattern",
+        step6Sub: "Catalog Page 9 (~2 mm pullout distance to unlock positions)",
+        ptuInactiveText: 'Only applicable when Step 3 Lever Type is set to "L — Pull-to-Unlock Lever". Currently omitted from part number.',
+        switchToLBtn: "Switch to Lever L",
+        step7Title: 'Mounting Bushing Type (15/32"-32 Thread)',
+        bushingRuleNote: "Catalog Page 12 Note: Zinc Alloy (K, D) and Flat Side (D) are currently only available in Single Pole (1P) switches.",
+        step8Title: "Optional Sealing Boots & Panel Accessories",
+        step8Sub: "Catalog Pages 10–11 (Ordered as separate accessory line items for BOM / RFQ)",
+        livePnHeader: "Configured Part Number",
+        copyPnBtn: "Copy Part No.",
+        copyBomBtn: "Copy BOM Spec",
+        rfqBtn: "Request Quote via Email (RFQ)",
+        specSummaryTitle: "Configuration & Technical Specifications",
+        selectedAccHeader: "Selected Optional Accessories:",
+        stdSpecsTitle: "Standard Electrical & Environmental Ratings",
+        specRatingLabel: "Electrical Rating:",
+        specIpLabel: "Ingress Protection:",
+        specTempLabel: "Operating Temp:",
+        specLifeLabel: "Service Life:",
+        specCertLabel: "Certifications:",
+        copiedPnToast: "Part Number copied to clipboard!",
+        copiedBomToast: "Full BOM specification copied!",
+      },
+      zh: {
+        subtitle: "TC / TS 系列防水搖頭開關 — 產品選型與料號產生器",
+        resetBtn: "載入型錄範例",
+        catalogRef: "依據 MGSwitches 型錄第 9 頁與第 12 頁料號編碼規則建立",
+        showBlankSlots: "顯示 [Blank] 空白欄位標記",
+        step1Title: "極數 (Poles)",
+        step2Title: "底座型式 (Base Style)",
+        step3Title: "撥柄 / 致動器型式 (Lever Type)",
+        rockerNote: "TC-R / TS-R 搖臂式僅需 Ø12 mm 圓形面板開孔（無需開方孔），具備 IP69K 防水防塵等級。",
+        step4Title: "端子型式 (Terminal)",
+        step5Title: "電路功能碼 (Circuit Code)",
+        legendMomentary: "括號為自動復歸 (暫態)",
+        legendBlocked: "無此檔位 (鎖死)",
+        legendNoCenter: "無中心檔位 (兩段式)",
+        legendAltPinout: "功能相同，但內部導通端子腳位不同",
+        thCode: "功能碼",
+        thKeyway: "鍵槽側 (Keyway)",
+        thCenter: "中心位 (Center)",
+        thOppKeyway: "鍵槽對側 (Opp.)",
+        thAction: "動作模式說明",
+        step6Title: "拉起解鎖安全機制 (Pull-to-Unlock Type)",
+        step6Sub: "型錄第 9 頁（需向上拉起約 2 mm 方可切換鎖定檔位）",
+        ptuInactiveText: "僅在步驟 3 選擇「L — 拉起解鎖安全撥柄」時啟用，目前自動從料號中省略。",
+        switchToLBtn: "切換為 L 安全撥柄",
+        step7Title: '安裝襯套型式 (15/32"-32 牙規)',
+        bushingRuleNote: "型錄第 12 頁註記：鋅合金材質 (K, D) 與平邊設計 (D) 目前僅支援單極 (1P) 開關。",
+        step8Title: "選配防水護套與面板密封配件",
+        step8Sub: "型錄第 10–11 頁（不影響主開關料號，將作為獨立配件項目列入 BOM 與詢價單）",
+        livePnHeader: "即時產出產品料號 (Part Number)",
+        copyPnBtn: "複製料號",
+        copyBomBtn: "複製完整規格",
+        rfqBtn: "一鍵帶入規格發信詢價 (RFQ)",
+        specSummaryTitle: "已選規格明細與技術參數",
+        selectedAccHeader: "已勾選之選配防水配件：",
+        stdSpecsTitle: "標準電氣與環境耐受規格 (型錄第 4 頁)",
+        specRatingLabel: "額定電流電壓：",
+        specIpLabel: "防水防塵等級：",
+        specTempLabel: "工作環境溫度：",
+        specLifeLabel: "機械 / 電氣壽命：",
+        specCertLabel: "安規與環境認證：",
+        copiedPnToast: "已複製產品料號至剪貼簿！",
+        copiedBomToast: "已複製完整 BOM 規格明細！",
+      }
+    };
+
+    const POLES_OPTIONS = [
+      { code: '1', nameEn: 'Single Pole', nameZh: '單極 (1P)', subEn: 'SPST / SPDT', subZh: '單刀單擲 / 單刀雙擲' },
+      { code: '2', nameEn: 'Double Pole', nameZh: '雙極 (2P)', subEn: 'DPST / DPDT', subZh: '雙刀單擲 / 雙刀雙擲' },
+      { code: '4', nameEn: 'Quadruple Pole', nameZh: '四極 (4P)', subEn: '4PST / 4PDT (TS Base only)', subZh: '四刀 (限 TS 階梯底座)' },
+    ];
+
+    const BASE_OPTIONS = [
+      { code: 'TC', nameEn: 'Flat Base', nameZh: '平底底座 (TC)', subEn: 'Compact flat bottom housing (1P / 2P)', subZh: '平底外殼設計 (支援 1P / 2P)' },
+      { code: 'TS', nameEn: 'Step Base', nameZh: '階梯底座 (TS)', subEn: 'Stepped barrier housing (1P / 2P / 4P)', subZh: '階梯隔離外殼 (支援 1P / 2P / 4P)' },
+    ];
+
+    const LEVER_OPTIONS = [
+      { code: 'B', nameEn: 'Nickel-plated Brass Bat', nameZh: '鍍鎳黃銅撥柄', subEn: 'Standard metallic bat lever', subZh: '標準金屬圓頭撥柄' },
+      { code: 'P', nameEn: 'Plastic-tipped Bat (Yellow)', nameZh: '黃色塑膠套撥柄', subEn: 'High-visibility yellow paddle tip', subZh: '高辨識度黃色扁頭撥柄' },
+      { code: 'PB', nameEn: 'Plastic-tipped Bat (Black)', nameZh: '黑色塑膠套撥柄', subEn: 'Matte black paddle tip', subZh: '霧黑色扁頭撥柄' },
+      { code: 'L', nameEn: 'Pull-to-Unlock Lever', nameZh: '拉起解鎖安全撥柄', subEn: 'Requires ~2mm pull to actuate', subZh: '防誤觸拉起解鎖機構 (第9頁)' },
+      { code: 'R', nameEn: 'Rocker Actuator', nameZh: '低背防水搖臂 (Rocker)', subEn: 'TC-R / TS-R Series (Ø12mm hole)', subZh: 'TC-R / TS-R 系列 (Ø12mm圓孔)' },
+    ];
+
+    const TERMINAL_OPTIONS = [
+      { code: '1', nameEn: '.250" QC Tab', nameZh: '.250" 快插端子 (6.3mm)', subEn: '6.3 × 0.8t mm Quick Connect', subZh: '6.3 × 0.8t mm 標準快插片' },
+      { code: '2', nameEn: '.187" QC Tab', nameZh: '.187" 快插端子 (4.74mm)', subEn: '4.74 × 0.8t mm Quick Connect', subZh: '4.74 × 0.8t mm 窄版快插片' },
+      { code: '3', nameEn: 'Solder Tab', nameZh: '焊片端子 (Solder)', subEn: 'Ø3.2 mm solder lug hole', subZh: 'Ø3.2 mm 焊線孔端子' },
+      { code: '', displayCode: 'Blank', nameEn: 'Screw Tab (TS Series)', nameZh: '螺絲端子 (僅限 TS 系列)', subEn: '6-32 UNC-2A (.260) Binding Head', subZh: '6-32 UNC-2A 附墊片螺絲端子' },
+    ];
+
+    // Exact 17 Circuit Codes from Catalog Page 9 & Page 12
+    const CIRCUIT_OPTIONS = [
+      { code: '1',  keyway: 'ON',     center: 'OFF', opp: 'ON',     descEn: '3-Pos Maintained', descZh: '三段保持型' },
+      { code: '2',  keyway: 'OFF',    center: '—',   opp: 'ON',     descEn: '2-Pos Maintained (ON-OFF)', descZh: '兩段保持型 (ON-OFF)' },
+      { code: '3',  keyway: 'ON',     center: '—',   opp: 'ON',     descEn: '2-Pos Maintained (ON-ON)', descZh: '兩段保持型 (ON-ON)' },
+      { code: '4',  keyway: '(OFF)',  center: '—',   opp: 'ON',     descEn: '2-Pos Momentary OFF', descZh: '兩段暫態斷開' },
+      { code: '5',  keyway: '(ON)',   center: 'OFF', opp: 'ON',     descEn: '3-Pos One-Side Momentary', descZh: '三段單邊自動復歸' },
+      { code: '6',  keyway: '(ON)',   center: '—',   opp: 'OFF',    descEn: '2-Pos Momentary ON', descZh: '兩段暫態導通' },
+      { code: '7',  keyway: '(ON)',   center: 'OFF', opp: '(ON)',   descEn: '3-Pos Both-Sides Momentary', descZh: '三段雙邊自動復歸' },
+      { code: '8',  keyway: '(ON)',   center: '—',   opp: 'ON',     descEn: '2-Pos Momentary to Maintained', descZh: '兩段單邊復歸切換' },
+      { code: '10', keyway: 'ON',     center: 'ON',  opp: 'ON',     star: true, descEn: '3-Pos ON-ON-ON (Pinout A)', descZh: '三段全導通 (腳位組合 A)*' },
+      { code: '12', keyway: 'ON',     center: 'ON',  opp: 'ON',     star: true, descEn: '3-Pos ON-ON-ON (Pinout B)', descZh: '三段全導通 (腳位組合 B)*' },
+      { code: '21', keyway: 'NONE**', center: 'OFF', opp: 'ON',     descEn: '2-Pos (Keyway Blocked)', descZh: '兩段式 (鍵槽側鎖死)**' },
+      { code: '31', keyway: 'NONE**', center: 'ON',  opp: 'ON',     descEn: '2-Pos ON-ON (Keyway Blocked)', descZh: '兩段導通 (鍵槽側鎖死)**' },
+      { code: '50', keyway: '(ON)',   center: 'ON',  opp: 'ON',     descEn: '3-Pos Mom-ON-ON', descZh: '三段單邊復歸全導通' },
+      { code: '51', keyway: 'NONE**', center: 'ON',  opp: '(ON)',   descEn: '2-Pos ON-(ON) (Keyway Blocked)', descZh: '兩段復歸 (鍵槽側鎖死)**' },
+      { code: '61', keyway: '(ON)',   center: 'OFF', opp: 'NONE**', descEn: '2-Pos (ON)-OFF (Opp. Blocked)', descZh: '兩段復歸 (對側鎖死)**' },
+      { code: '70', keyway: '(ON)',   center: 'ON',  opp: '(ON)',   star: true, descEn: '3-Pos (ON)-ON-(ON) (Pinout A)', descZh: '三段雙邊復歸全導通 (腳位 A)*' },
+      { code: '72', keyway: '(ON)',   center: 'ON',  opp: '(ON)',   star: true, descEn: '3-Pos (ON)-ON-(ON) (Pinout B)', descZh: '三段雙邊復歸全導通 (腳位 B)*' },
+    ];
+
+    // Exact Pull-to-Unlock Matrix from Catalog Page 9
+    // locks: [Keyway, Center, OppKeyway] -> 'LOCK' (locked in), 'OUT' (locked out of), 'BOTH' (locked out of and into), 'FREE' (free movement)
+    const PTU_OPTIONS = [
+      { code: 'A', nameEn: 'Locked In All Three Positions', nameZh: '三段全位置鎖定', circuits: ['1', '10', '12'], locks: ['LOCK', 'LOCK', 'LOCK'] },
+      { code: 'B', nameEn: 'Locked In Center and Keyway Positions', nameZh: '鎖定於中心位與鍵槽側', circuits: ['1', '10', '12'], locks: ['LOCK', 'LOCK', 'FREE'] },
+      { code: 'D', nameEn: 'Locked Out of Center Position', nameZh: '禁止進入中心位 (需拉起)', circuits: ['1', '2', '3', '10', '12'], locks: ['FREE', 'OUT', 'FREE'] },
+      { code: 'E', nameEn: 'Locked In Center Position', nameZh: '鎖定於中心位', circuits: ['1', '5', '7', '10', '12', '21', '31', '50', '51', '61', '70', '72'], locks: ['FREE', 'LOCK', 'FREE'] },
+      { code: 'F', nameEn: 'Locked In Opp. Keyway Position', nameZh: '鎖定於鍵槽對側', circuits: ['1', '2', '3', '4', '5', '6', '8', '10', '12', '21', '31', '50'], locks: ['FREE', 'FREE', 'LOCK'] },
+      { code: 'G', nameEn: 'Locked In Keyway Position', nameZh: '鎖定於鍵槽側', circuits: ['1', '2', '3', '10', '12'], locks: ['LOCK', 'FREE', 'FREE'] },
+      { code: 'H', nameEn: 'Locked Out of Center and Keyway Positions', nameZh: '禁止進入中心位與鍵槽側', circuits: ['1', '10', '12'], locks: ['OUT', 'OUT', 'FREE'] },
+      { code: 'I', nameEn: 'Locked Out of Center and Opp. Keyway Positions', nameZh: '禁止進入中心位與鍵槽對側', circuits: ['1', '10', '12'], locks: ['FREE', 'OUT', 'OUT'] },
+      { code: 'K', nameEn: 'Locked In Center and Opp. Keyway Positions', nameZh: '鎖定於中心位與鍵槽對側', circuits: ['1', '5', '10', '12', '21', '31', '50'], locks: ['FREE', 'LOCK', 'LOCK'] },
+      { code: 'L', nameEn: 'Locked Out of Keyway Position', nameZh: '禁止進入鍵槽側 (需拉起)', circuits: ['1', '5', '7', '10', '12', '50', '70', '72'], locks: ['OUT', 'FREE', 'FREE'] },
+      { code: 'M', nameEn: 'Locked Out of and Into Opp. Keyway Position', nameZh: '進出鍵槽對側皆需拉起解鎖', circuits: ['1', '5', '10', '12', '21', '31', '50'], locks: ['FREE', 'FREE', 'BOTH'] },
+      { code: 'N', nameEn: 'Locked Out of Opp. Keyway Position', nameZh: '禁止進入鍵槽對側 (需拉起)', circuits: ['1', '5', '7', '10', '12', '50', '70', '72'], locks: ['FREE', 'FREE', 'OUT'] },
+      { code: 'P', nameEn: 'Locked Out of and Into Keyway Position', nameZh: '進出鍵槽側皆需拉起解鎖', circuits: ['1', '10', '12'], locks: ['BOTH', 'FREE', 'FREE'] },
+    ];
+
+    const BUSHING_OPTIONS = [
+      { code: '', displayCode: 'Blank', nameEn: 'Aluminum Alloy with Keyway', nameZh: '鋁合金帶鍵槽 (標準)', subEn: 'Available for 1P, 2P, 4P', subZh: '全極數適用 (1P / 2P / 4P)', singlePoleOnly: false },
+      { code: 'K', displayCode: 'K', nameEn: 'Zinc Alloy with Keyway', nameZh: '鋅合金帶鍵槽', subEn: 'Single Pole (1P) only', subZh: '僅限單極 (1P) 開關', singlePoleOnly: true },
+      { code: 'D', displayCode: 'D', nameEn: 'Zinc Alloy with Flat Side', nameZh: '鋅合金平邊 (D-Flat)', subEn: 'Single Pole (1P) only', subZh: '僅限單極 (1P) 開關', singlePoleOnly: true },
+    ];
+
+    const ACCESSORY_OPTIONS = [
+      { code: 'BW-02', nameEn: 'Panel Seal (IP68)', nameZh: '面板防水密封墊圈 (IP68)', subEn: 'Silicone & stainless steel bushing seal (p.10)', subZh: '矽膠與不鏽鋼雙面防水密封圈 (第10頁)' },
+      { code: 'RC-07', nameEn: 'Full Toggle Switch Boot (IP67)', nameZh: '全包覆式矽膠防水防塵套 (IP67)', subEn: 'Silicone & brass hex nut boot, H: 24mm (p.11)', subZh: '全包覆撥柄防護套，高 24mm (第11頁)' },
+      { code: 'RC-10', nameEn: 'Half Toggle Switch Boot (IP67)', nameZh: '半包覆式矽膠防水防塵套 (IP67)', subEn: 'Silicone & brass bushing cover, H: 12.5mm (p.11)', subZh: '半包覆襯套防護套，高 12.5mm (第11頁)' },
+      { code: 'TC-SO', nameEn: 'Panel Stand-Off with Seal (IP68)', nameZh: '面板高度定位環附雙 O-Ring (IP68)', subEn: 'Nylon 66 stand-off + upper/lower O-rings (p.11)', subZh: '統一面板安裝高度並具雙重防水密封 (第11頁)' },
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Initialized to Catalog Page 12 Example: 1TC-L-1-7-E-K)
+    // =========================================================================
+    let state = {
+      lang: 'en',
+      poles: '1',
+      base: 'TC',
+      lever: 'L',
+      terminal: '1',
+      circuit: '7',
+      ptu: 'E',
+      bushing: 'K',
+      accessories: []
+    };
+
+    // =========================================================================
+    // 3. SELECTION & VALIDATION ENGINE
+    // =========================================================================
+
+    function showNotification(msgEn, msgZh) {
+      const box = document.getElementById('rule-notification');
+      const txt = document.getElementById('rule-notification-text');
+      txt.textContent = state.lang === 'en' ? msgEn : msgZh;
+      box.classList.remove('hidden');
+    }
+
+    function hideNotification() {
+      document.getElementById('rule-notification').classList.add('hidden');
+    }
+
+    function selectPoles(polesCode) {
+      state.poles = polesCode;
+      let noticesEn = [];
+      let noticesZh = [];
+
+      // Rule 1: 4P is only available in TS Step Base
+      if (polesCode === '4' && state.base === 'TC') {
+        state.base = 'TS';
+        noticesEn.push('Quadruple Pole (4P) requires TS Step Base; Base Style automatically switched to TS.');
+        noticesZh.push('四極 (4P) 僅提供 TS 階梯底座，系統已自動為您切換為 TS 底座。');
+      }
+
+      // Rule 2: Zinc Alloy (K) and Flat Side (D) are only available in Single Pole (1P)
+      if (polesCode !== '1' && (state.bushing === 'K' || state.bushing === 'D')) {
+        const prev = state.bushing;
+        state.bushing = '';
+        noticesEn.push(`Bushing "${prev}" is only available in Single Pole (1P); automatically switched to Blank (Aluminum Alloy with Keyway).`);
+        noticesZh.push(`襯套「${prev}」僅支援單極 (1P) 開關，已自動切換為標準鋁合金帶鍵槽 (Blank)。`);
+      }
+
+      if (noticesEn.length > 0) {
+        showNotification(noticesEn.join(' '), noticesZh.join(' '));
+      } else {
+        hideNotification();
+      }
+      renderAll(true);
+    }
+
+    function selectBase(baseCode) {
+      if (baseCode === 'TC' && state.poles === '4') return;
+      state.base = baseCode;
+
+      // Rule: Blank Terminal (Screw Tab) is specifically for TS Series
+      if (baseCode === 'TC' && state.terminal === '') {
+        state.terminal = '1';
+        showNotification(
+          'Blank (6-32 Screw Tab) is designated for TS Series; Terminal automatically switched to 1 (.250" QC Tab).',
+          'Blank (6-32 螺絲端子) 為 TS 系列專用，端子已自動切換為 1 (.250" 快插端子)。'
+        );
+      } else {
+        hideNotification();
+      }
+      renderAll(true);
+    }
+
+    function selectLever(leverCode) {
+      state.lever = leverCode;
+      if (leverCode === 'L') {
+        // Ensure current PTU is valid for current circuit
+        ensureValidPtuForCircuit();
+      }
+      hideNotification();
+      renderAll(true);
+    }
+
+    function selectTerminal(termCode) {
+      if (termCode === '' && state.base === 'TC') return;
+      state.terminal = termCode;
+      hideNotification();
+      renderAll(true);
+    }
+
+    function selectCircuit(circuitCode) {
+      state.circuit = circuitCode;
+      if (state.lever === 'L') {
+        const validPtus = PTU_OPTIONS.filter(p => p.circuits.includes(circuitCode));
+        if (!validPtus.some(p => p.code === state.ptu)) {
+          const fallback = validPtus[0];
+          const oldPtu = state.ptu;
+          state.ptu = fallback ? fallback.code : 'E';
+          showNotification(
+            `Pull-to-Unlock Type "${oldPtu}" is not applicable to Circuit ${circuitCode} (Catalog p.9); auto-adjusted to "${state.ptu}".`,
+            `安全鎖定型式「${oldPtu}」不支援電路碼 ${circuitCode}（型錄第 9 頁規則），已自動切換為相容的「${state.ptu}」型。`
+          );
+        } else {
+          hideNotification();
+        }
+      } else {
+        hideNotification();
+      }
+      renderAll(true);
+    }
+
+    function ensureValidPtuForCircuit() {
+      const validPtus = PTU_OPTIONS.filter(p => p.circuits.includes(state.circuit));
+      if (!validPtus.some(p => p.code === state.ptu)) {
+        state.ptu = validPtus.length > 0 ? validPtus[0].code : 'E';
+      }
+    }
+
+    function selectPtu(ptuCode) {
+      const ptuObj = PTU_OPTIONS.find(p => p.code === ptuCode);
+      if (!ptuObj || !ptuObj.circuits.includes(state.circuit)) return;
+      state.ptu = ptuCode;
+      hideNotification();
+      renderAll(true);
+    }
+
+    function selectBushing(bushingCode) {
+      const bObj = BUSHING_OPTIONS.find(b => b.code === bushingCode);
+      if (bObj && bObj.singlePoleOnly && state.poles !== '1') return;
+      state.bushing = bushingCode;
+      hideNotification();
+      renderAll(true);
+    }
+
+    function toggleAccessory(accCode) {
+      const idx = state.accessories.indexOf(accCode);
+      if (idx === -1) {
+        state.accessories.push(accCode);
+      } else {
+        state.accessories.splice(idx, 1);
+      }
+      renderAll(false);
+    }
+
+    function resetToCatalogExample() {
+      state = {
+        lang: state.lang,
+        poles: '1',
+        base: 'TC',
+        lever: 'L',
+        terminal: '1',
+        circuit: '7',
+        ptu: 'E',
+        bushing: 'K',
+        accessories: []
+      };
+      hideNotification();
+      renderAll(true);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.getElementById('lang-en').className = lang === 'en'
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-300 hover:text-white';
+      document.getElementById('lang-zh').className = lang === 'zh'
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold transition bg-amber-500 text-slate-950'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold transition text-slate-300 hover:text-white';
+      renderAll(false);
+    }
+
+    // =========================================================================
+    // 4. PART NUMBER BUILDER
+    // =========================================================================
+    function buildPartNumberData() {
+      const showBlank = document.getElementById('toggle-blank-placeholder').checked;
+      const isEn = state.lang === 'en';
+
+      // Segment 1: Poles + Base (e.g., 1TC, 2TS)
+      const seg1 = `${state.poles}${state.base}`;
+
+      // Segment 2: Lever
+      const seg2 = state.lever;
+
+      // Segment 3: Terminal (Blank for TS Screw Tab)
+      const seg3 = state.terminal === '' ? (showBlank ? '[Blank]' : '') : state.terminal;
+
+      // Segment 4: Circuit Code
+      const seg4 = state.circuit;
+
+      // Segment 5: Pull-to-Unlock Type (only when Lever === 'L')
+      const seg5 = state.lever === 'L' ? state.ptu : (showBlank ? '[N/A]' : '');
+
+      // Segment 6: Bushing Type (Blank for Aluminum Alloy with Keyway)
+      const seg6 = state.bushing === '' ? (showBlank ? '[Blank]' : '') : state.bushing;
+
+      const rawSegments = [
+        { val: seg1, label: isEn ? 'Poles+Base' : '極數+底座', active: true },
+        { val: seg2, label: isEn ? 'Lever' : '撥柄', active: true },
+        { val: seg3, label: isEn ? 'Terminal' : '端子', active: state.terminal !== '' || showBlank },
+        { val: seg4, label: isEn ? 'Circuit' : '電路碼', active: true },
+        { val: seg5, label: isEn ? 'Unlock' : '解鎖型式', active: state.lever === 'L' || showBlank },
+        { val: seg6, label: isEn ? 'Bushing' : '襯套', active: state.bushing !== '' || showBlank },
+      ];
+
+      const activeSegments = rawSegments.filter(s => s.val !== '');
+      const fullPartNumber = activeSegments.map(s => s.val).join('-');
+
+      return { fullPartNumber, activeSegments };
+    }
+
+    // =========================================================================
+    // 5. DYNAMIC SVG SWITCH SCHEMATIC GENERATOR
+    // =========================================================================
+    function renderSwitchSvg() {
+      const container = document.getElementById('switch-svg-container');
+      const isStep = state.base === 'TS';
+      const isFlatBushing = state.bushing === 'D';
+      const lever = state.lever;
+      const term = state.terminal;
+      const poles = parseInt(state.poles, 10);
+
+      // Lever graphic
+      let leverSvg = '';
+      if (lever === 'B') {
+        // Metallic bat lever
+        leverSvg = `
+          <defs>
+            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="45%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+          <path d="M46 44 L44 16 C44 10 56 10 56 16 L54 44 Z" fill="url(#metalGrad)" stroke="#334155" stroke-width="1"/>
+        `;
+      } else if (lever === 'P' || lever === 'PB') {
+        // Plastic-tipped bat (Yellow or Black)
+        const fill = lever === 'P' ? '#facc15' : '#1e293b';
+        const stroke = lever === 'P' ? '#ca8a04' : '#475569';
+        leverSvg = `
+          <rect x="47" y="34" width="6" height="10" fill="#cbd5e1"/>
+          <polygon points="43,10 57,10 55,35 45,35" fill="${fill}" stroke="${stroke}" stroke-width="1.2" rx="2"/>
+        `;
+      } else if (lever === 'L') {
+        // Pull-to-unlock collar + cap
+        leverSvg = `
+          <rect x="46" y="26" width="8" height="18" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <path d="M42 26 L42 15 C42 9 58 9 58 15 L58 26 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
+          <line x1="42" y1="22" x2="58" y2="22" stroke="#f59e0b" stroke-width="1.5"/>
+          <path d="M36 17 L36 11 M33 14 L36 11 L39 14" stroke="#f59e0b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        `;
+      } else if (lever === 'R') {
+        // Low-profile Rocker Actuator
+        leverSvg = `
+          <path d="M24 28 Q50 20 76 28 L73 37 Q50 32 27 37 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.3"/>
+          <circle cx="31" cy="30" r="1.2" fill="#94a3b8"/>
+          <circle cx="69" cy="30" r="1.2" fill="#94a3b8"/>
+        `;
+      }
+
+      // Bushing graphic (15/32"-32 thread)
+      const bushingColor = state.bushing === '' ? '#cbd5e1' : '#94a3b8';
+      const bushingSvg = `
+        <rect x="40" y="42" width="20" height="18" fill="${bushingColor}" stroke="#475569" stroke-width="1"/>
+        <line x1="40" y1="46" x2="60" y2="46" stroke="#475569" stroke-width="0.8"/>
+        <line x1="40" y1="50" x2="60" y2="50" stroke="#475569" stroke-width="0.8"/>
+        <line x1="40" y1="54" x2="60" y2="54" stroke="#475569" stroke-width="0.8"/>
+        <!-- Hex Nut -->
+        <rect x="35" y="49" width="30" height="5" rx="1" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+        ${isFlatBushing
+          ? '<rect x="55" y="42" width="5" height="18" fill="#64748b" opacity="0.75"/>'
+          : '<rect x="42" y="42" width="2.5" height="18" fill="#1e293b"/>'}
+      `;
+
+      // Body width adjusts slightly for 4P
+      const bodyW = poles === 4 ? 54 : 42;
+      const bodyX = 50 - bodyW / 2;
+
+      // Base graphic (TC Flat Base vs TS Step Base)
+      let baseSvg = '';
+      if (!isStep) {
+        // TC Flat Base
+        baseSvg = `
+          <rect x="${bodyX - 3}" y="60" width="${bodyW + 6}" height="5" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <rect x="${bodyX}" y="65" width="${bodyW}" height="32" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+        `;
+      } else {
+        // TS Step Base
+        baseSvg = `
+          <rect x="${bodyX - 3}" y="60" width="${bodyW + 6}" height="5" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+          <path d="M${bodyX} 65 H${bodyX + bodyW} V92 H${bodyX + bodyW - 11} V99 H${bodyX + 11} V92 H${bodyX} Z"
+                fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+        `;
+      }
+
+      // Terminals graphic
+      let termSvg = '';
+      if (term === '' && isStep) {
+        // Binding head screws on TS step base
+        termSvg = `
+          <rect x="${bodyX + 3}" y="92" width="7" height="4" rx="1" fill="#facc15" stroke="#854d0e" stroke-width="0.8"/>
+          <rect x="46.5" y="99" width="7" height="4" rx="1" fill="#facc15" stroke="#854d0e" stroke-width="0.8"/>
+          <rect x="${bodyX + bodyW - 10}" y="92" width="7" height="4" rx="1" fill="#facc15" stroke="#854d0e" stroke-width="0.8"/>
+        `;
+      } else if (term === '3') {
+        // Solder tabs with holes
+        const yTop = isStep ? 92 : 97;
+        termSvg = `
+          <rect x="${bodyX + 5}" y="${yTop}" width="4" height="11" rx="2" fill="#cbd5e1"/>
+          <circle cx="${bodyX + 7}" cy="${yTop + 7}" r="1.3" fill="#0f172a"/>
+          <rect x="48" y="${isStep ? 99 : yTop}" width="4" height="11" rx="2" fill="#cbd5e1"/>
+          <circle cx="50" cy="${(isStep ? 99 : yTop) + 7}" r="1.3" fill="#0f172a"/>
+          <rect x="${bodyX + bodyW - 9}" y="${yTop}" width="4" height="11" rx="2" fill="#cbd5e1"/>
+          <circle cx="${bodyX + bodyW - 7}" cy="${yTop + 7}" r="1.3" fill="#0f172a"/>
+        `;
+      } else {
+        // QC Tabs (.250" wider vs .187" narrower)
+        const w = term === '1' ? 5.5 : 4;
+        const yTop = isStep ? 92 : 97;
+        termSvg = `
+          <rect x="${bodyX + 4}" y="${yTop}" width="${w}" height="12" fill="#cbd5e1"/>
+          <rect x="${50 - w / 2}" y="${isStep ? 99 : yTop}" width="${w}" height="12" fill="#cbd5e1"/>
+          <rect x="${bodyX + bodyW - 4 - w}" y="${yTop}" width="${w}" height="12" fill="#cbd5e1"/>
+        `;
+      }
+
+      container.innerHTML = `
+        <svg viewBox="0 0 100 116" class="w-full h-full">
+          ${leverSvg}
+          ${bushingSvg}
+          ${baseSvg}
+          ${termSvg}
+        </svg>
+      `;
+    }
+
+    // Mini 3-position lock indicator SVG for Pull-to-Unlock cards
+    function renderPtuMiniDiagram(locks) {
+      const labels = ['K', 'C', 'O'];
+      return `
+        <div class="inline-flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-md border border-slate-200/80" title="Keyway | Center | Opp. Keyway">
+          ${locks.map((status, idx) => {
+            let colorClass = 'bg-emerald-500/20 text-emerald-700 border-emerald-300';
+            let icon = '•';
+            if (status === 'LOCK') {
+              colorClass = 'bg-amber-500/25 text-amber-800 border-amber-400 font-bold';
+              icon = '🔒';
+            } else if (status === 'OUT') {
+              colorClass = 'bg-rose-500/20 text-rose-700 border-rose-300 font-bold';
+              icon = '⛔';
+            } else if (status === 'BOTH') {
+              colorClass = 'bg-purple-500/20 text-purple-800 border-purple-300 font-bold';
+              icon = '⇅';
+            }
+            return `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono border ${colorClass}">${labels[idx]}:${icon}</span>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING FUNCTIONS
+    // =========================================================================
+
+    function applyStaticTranslations() {
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function renderOptionCards(containerId, items, selectedValue, onClickFnName, disablePredicate) {
+      const container = document.getElementById(containerId);
+      const isEn = state.lang === 'en';
+
+      container.innerHTML = items.map(item => {
+        const isSelected = item.code === selectedValue;
+        const isDisabled = disablePredicate ? disablePredicate(item) : false;
+        const codeText = item.displayCode || item.code;
+
+        let cardClass = 'option-card text-left rounded-xl p-3.5 border relative flex flex-col justify-between ';
+        if (isDisabled) {
+          cardClass += 'bg-slate-50 border-slate-200 opacity-45 cursor-not-allowed';
+        } else if (isSelected) {
+          cardClass += 'bg-amber-50/60 border-amber-500 ring-2 ring-amber-500/30 shadow-sm cursor-pointer';
+        } else {
+          cardClass += 'bg-white border-slate-200 hover:border-slate-400 hover:bg-slate-50/60 cursor-pointer';
+        }
+
+        return `
+          <button type="button" ${isDisabled ? 'disabled' : ''} onclick="${onClickFnName}('${item.code}')" class="${cardClass}">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded ${isSelected ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-700'}">
+                ${codeText}
+              </span>
+              ${isSelected ? '<span class="w-4 h-4 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-[10px] font-bold">✓</span>' : ''}
+            </div>
+            <div>
+              <div class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${isEn ? item.nameEn : item.nameZh}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${isEn ? item.subEn : item.subZh}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCircuitTable() {
+      const tbody = document.getElementById('options-circuit');
+      const isEn = state.lang === 'en';
+
+      // Determine which circuits are compatible if Lever === 'L' (informative indicator, still selectable)
+      tbody.innerHTML = CIRCUIT_OPTIONS.map(c => {
+        const isSelected = c.code === state.circuit;
+        const rowClass = isSelected
+          ? 'bg-amber-50/90 font-semibold text-slate-900 cursor-pointer'
+          : 'hover:bg-slate-50 text-slate-700 cursor-pointer transition';
+
+        const formatPos = (val) => {
+          if (val === 'NONE**') return `<span class="text-slate-400 font-mono">NONE**</span>`;
+          if (val === '—') return `<span class="text-slate-300">—</span>`;
+          if (val.startsWith('(')) return `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-mono font-bold">${val}</span>`;
+          if (val === 'ON') return `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono font-bold">${val}</span>`;
+          return `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">${val}</span>`;
+        };
+
+        return `
+          <tr onclick="selectCircuit('${c.code}')" class="${rowClass}">
+            <td class="py-2 px-3 text-center font-mono">
+              <span class="inline-flex items-center justify-center min-w-[2.2rem] px-1.5 py-0.5 rounded ${isSelected ? 'bg-slate-900 text-amber-400 font-extrabold' : 'bg-slate-100 text-slate-800 font-bold'}">
+                ${c.code}${c.star ? '*' : ''}
+              </span>
+            </td>
+            <td class="py-2 px-3 text-center">${formatPos(c.keyway)}</td>
+            <td class="py-2 px-3 text-center">${formatPos(c.center)}</td>
+            <td class="py-2 px-3 text-center">${formatPos(c.opp)}</td>
+            <td class="py-2 px-3 hidden sm:table-cell text-slate-500 font-normal">${isEn ? c.descEn : c.descZh}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderPtuSection() {
+      const inactiveMsg = document.getElementById('ptu-inactive-msg');
+      const activeContainer = document.getElementById('ptu-active-container');
+      const grid = document.getElementById('options-ptu');
+      const filterStatus = document.getElementById('ptu-filter-status');
+      const isEn = state.lang === 'en';
+
+      if (state.lever !== 'L') {
+        inactiveMsg.classList.remove('hidden');
+        activeContainer.classList.add('hidden');
+        return;
+      }
+
+      inactiveMsg.classList.add('hidden');
+      activeContainer.classList.remove('hidden');
+
+      const compatibleCount = PTU_OPTIONS.filter(p => p.circuits.includes(state.circuit)).length;
+      filterStatus.textContent = isEn
+        ? `${compatibleCount} of ${PTU_OPTIONS.length} locking types compatible with Circuit Code ${state.circuit}`
+        : `電路功能碼 ${state.circuit} 共支援 ${compatibleCount} 種安全鎖定型式（不相容項目已鎖定）`;
+
+      grid.innerHTML = PTU_OPTIONS.map(p => {
+        const isCompatible = p.circuits.includes(state.circuit);
+        const isSelected = p.code === state.ptu && isCompatible;
+
+        let cardClass = 'option-card text-left rounded-xl p-3 border flex flex-col justify-between gap-2 ';
+        if (!isCompatible) {
+          cardClass += 'bg-slate-50 border-slate-200 opacity-40 cursor-not-allowed';
+        } else if (isSelected) {
+          cardClass += 'bg-amber-50/70 border-amber-500 ring-2 ring-amber-500/30 shadow-sm cursor-pointer';
+        } else {
+          cardClass += 'bg-white border-slate-200 hover:border-slate-400 cursor-pointer';
+        }
+
+        return `
+          <button type="button" ${!isCompatible ? 'disabled' : ''} onclick="selectPtu('${p.code}')" class="${cardClass}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded ${isSelected ? 'bg-slate-900 text-amber-400' : 'bg-slate-100 text-slate-800'}">
+                Type ${p.code}
+              </span>
+              ${renderPtuMiniDiagram(p.locks)}
+            </div>
+            <div class="text-xs font-bold text-slate-900 leading-snug">
+              ${isEn ? p.nameEn : p.nameZh}
+            </div>
+            <div class="text-[10px] font-mono text-slate-500 truncate">
+              Circuits: ${p.circuits.join(', ')}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAccessoriesSection() {
+      const container = document.getElementById('options-accessories');
+      const isEn = state.lang === 'en';
+
+      container.innerHTML = ACCESSORY_OPTIONS.map(acc => {
+        const isChecked = state.accessories.includes(acc.code);
+        return `
+          <label class="option-card cursor-pointer rounded-xl p-3.5 border flex items-start gap-3 ${isChecked ? 'bg-amber-50/60 border-amber-500' : 'bg-white border-slate-200 hover:border-slate-400'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleAccessory('${acc.code}')"
+              class="mt-1 rounded border-slate-300 text-amber-600 focus:ring-amber-500" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-extrabold text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded">${acc.code}</span>
+              </div>
+              <div class="font-bold text-xs text-slate-900 mt-1">${isEn ? acc.nameEn : acc.nameZh}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${isEn ? acc.subEn : acc.subZh}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderRightSummaryPanel(animatePn) {
+      const isEn = state.lang === 'en';
+      const { fullPartNumber, activeSegments } = buildPartNumberData();
+
+      // Update main Part Number display
+      const pnEl = document.getElementById('final-part-number');
+      pnEl.textContent = fullPartNumber;
+      if (animatePn) {
+        pnEl.classList.remove('pn-updated');
+        void pnEl.offsetWidth; // trigger reflow
+        pnEl.classList.add('pn-updated');
+      }
+
+      // Segment breakdown badges
+      const breakdownEl = document.getElementById('part-number-breakdown');
+      breakdownEl.innerHTML = activeSegments.map(seg => `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 text-slate-300">
+          <strong class="text-amber-400">${seg.val}</strong>
+          <span class="text-slate-400">${seg.label}</span>
+        </span>
+      `).join('');
+
+      // Update step badges
+      document.getElementById('badge-step-1').textContent = `Code: ${state.poles}`;
+      document.getElementById('badge-step-2').textContent = `Code: ${state.base}`;
+      document.getElementById('badge-step-3').textContent = `Code: ${state.lever}`;
+      document.getElementById('badge-step-4').textContent = `Code: ${state.terminal === '' ? 'Blank' : state.terminal}`;
+      document.getElementById('badge-step-5').textContent = `Code: ${state.circuit}`;
+      document.getElementById('badge-step-6').textContent = state.lever === 'L' ? `Code: ${state.ptu}` : 'N/A';
+      document.getElementById('badge-step-7').textContent = `Code: ${state.bushing === '' ? 'Blank' : state.bushing}`;
+
+      // Lookup human-readable labels
+      const pObj = POLES_OPTIONS.find(x => x.code === state.poles);
+      const bObj = BASE_OPTIONS.find(x => x.code === state.base);
+      const lObj = LEVER_OPTIONS.find(x => x.code === state.lever);
+      const tObj = TERMINAL_OPTIONS.find(x => x.code === state.terminal);
+      const cObj = CIRCUIT_OPTIONS.find(x => x.code === state.circuit);
+      const ptuObj = PTU_OPTIONS.find(x => x.code === state.ptu);
+      const bushObj = BUSHING_OPTIONS.find(x => x.code === state.bushing);
+
+      // Visual schematic title & description
+      document.getElementById('preview-title').textContent = isEn
+        ? `${pObj.nameEn} • ${bObj.nameEn}`
+        : `${pObj.nameZh} • ${bObj.nameZh}`;
+
+      const circuitFuncText = `${cObj.keyway} - ${cObj.center === '—' ? 'None' : cObj.center} - ${cObj.opp}`;
+      document.getElementById('preview-desc').textContent = isEn
+        ? `${lObj.nameEn}, ${tObj.nameEn}, Circuit ${cObj.code} (${circuitFuncText})${state.lever === 'L' ? `, Lock Type ${ptuObj.code}` : ''}, ${bushObj.nameEn}.`
+        : `${lObj.nameZh}、${tObj.nameZh}、電路碼 ${cObj.code} (${circuitFuncText})${state.lever === 'L' ? `、${ptuObj.code} 型安全鎖定` : ''}、${bushObj.nameZh}。`;
+
+      // Cutout badge
+      const cutoutBadge = document.getElementById('preview-cutout-badge');
+      if (state.lever === 'R') {
+        cutoutBadge.textContent = isEn ? 'Cutout: Ø12mm Round' : '開孔: Ø12mm 圓孔';
+      } else if (state.bushing === 'D') {
+        cutoutBadge.textContent = isEn ? 'Cutout: Ø12mm + Flat (11.4mm)' : '開孔: Ø12mm 平邊孔';
+      } else {
+        cutoutBadge.textContent = isEn ? 'Cutout: Ø12mm + Keyway' : '開孔: Ø12mm 帶鍵槽';
+      }
+
+      // Render SVG schematic
+      renderSwitchSvg();
+
+      // Configured Summary List
+      const summaryRows = [
+        { kEn: 'Poles', kZh: '極數', v: `${state.poles} — ${isEn ? pObj.nameEn : pObj.nameZh}` },
+        { kEn: 'Base Style', kZh: '底座型式', v: `${state.base} — ${isEn ? bObj.nameEn : bObj.nameZh}` },
+        { kEn: 'Lever / Actuator', kZh: '撥柄型式', v: `${state.lever} — ${isEn ? lObj.nameEn : lObj.nameZh}` },
+        { kEn: 'Terminal', kZh: '端子型式', v: `${state.terminal || 'Blank'} — ${isEn ? tObj.nameEn : tObj.nameZh}` },
+        { kEn: 'Circuit Function', kZh: '電路功能', v: `${cObj.code}${cObj.star ? '*' : ''} (${cObj.keyway} | ${cObj.center} | ${cObj.opp})` },
+        {
+          kEn: 'Pull-to-Unlock',
+          kZh: '安全解鎖型式',
+          v: state.lever === 'L'
+            ? `Type ${ptuObj.code} — ${isEn ? ptuObj.nameEn : ptuObj.nameZh}`
+            : (isEn ? 'N/A (Standard Lever)' : '不適用 (非拉起解鎖撥柄)')
+        },
+        { kEn: 'Mounting Bushing', kZh: '安裝襯套', v: `${state.bushing || 'Blank'} — ${isEn ? bushObj.nameEn : bushObj.nameZh}` },
+      ];
+
+      document.getElementById('configured-summary-list').innerHTML = summaryRows.map(r => `
+        <div class="py-1.5 flex justify-between gap-3">
+          <dt class="text-slate-500 shrink-0">${isEn ? r.kEn : r.kZh}</dt>
+          <dd class="font-semibold text-slate-800 text-right">${r.v}</dd>
+        </div>
+      `).join('');
+
+      // Accessories box
+      const accBox = document.getElementById('selected-accessories-box');
+      const accList = document.getElementById('selected-accessories-list');
+      if (state.accessories.length > 0) {
+        accBox.classList.remove('hidden');
+        accList.innerHTML = state.accessories.map(code => {
+          const a = ACCESSORY_OPTIONS.find(x => x.code === code);
+          return `<li>${a.code} (${isEn ? a.nameEn : a.nameZh})</li>`;
+        }).join('');
+      } else {
+        accBox.classList.add('hidden');
+      }
+    }
+
+    function renderAll(animatePn = false) {
+      applyStaticTranslations();
+
+      renderOptionCards('options-poles', POLES_OPTIONS, state.poles, 'selectPoles', null);
+      renderOptionCards('options-base', BASE_OPTIONS, state.base, 'selectBase', (item) => item.code === 'TC' && state.poles === '4');
+      renderOptionCards('options-lever', LEVER_OPTIONS, state.lever, 'selectLever', null);
+      renderOptionCards('options-terminal', TERMINAL_OPTIONS, state.terminal, 'selectTerminal', (item) => item.code === '' && state.base === 'TC');
+
+      // Show or hide Rocker callout & 4P base note
+      document.getElementById('rocker-callout').classList.toggle('hidden', state.lever !== 'R');
+      const baseNote = document.getElementById('base-note');
+      if (state.poles === '4') {
+        baseNote.classList.remove('hidden');
+        baseNote.textContent = state.lang === 'en'
+          ? 'Note: Quadruple Pole (4P) switches are manufactured exclusively in TS Step Base.'
+          : '註：四極 (4P) 開關僅提供 TS 階梯底座版本。';
+      } else {
+        baseNote.classList.add('hidden');
+      }
+
+      renderCircuitTable();
+      renderPtuSection();
+      renderOptionCards('options-bushing', BUSHING_OPTIONS, state.bushing, 'selectBushing', (item) => item.singlePoleOnly && state.poles !== '1');
+      renderAccessoriesSection();
+      renderRightSummaryPanel(animatePn);
+    }
+
+    // =========================================================================
+    // 7. CLIPBOARD & EMAIL RFQ ACTIONS
+    // =========================================================================
+
+    function copyTextToClipboard(text) {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        if (navigator.clipboard) navigator.clipboard.writeText(text);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    function buildFormattedSpecText() {
+      const { fullPartNumber } = buildPartNumberData();
+      const pObj = POLES_OPTIONS.find(x => x.code === state.poles);
+      const bObj = BASE_OPTIONS.find(x => x.code === state.base);
+      const lObj = LEVER_OPTIONS.find(x => x.code === state.lever);
+      const tObj = TERMINAL_OPTIONS.find(x => x.code === state.terminal);
+      const cObj = CIRCUIT_OPTIONS.find(x => x.code === state.circuit);
+      const ptuObj = PTU_OPTIONS.find(x => x.code === state.ptu);
+      const bushObj = BUSHING_OPTIONS.find(x => x.code === state.bushing);
+
+      const lines = [
+        `MGSwitches TC/TS Series Switch Configuration`,
+        `==================================================`,
+        `Part Number: ${fullPartNumber}`,
+        `--------------------------------------------------`,
+        `- Poles: ${state.poles} (${pObj.nameEn})`,
+        `- Base Style: ${state.base} (${bObj.nameEn})`,
+        `- Lever Type: ${state.lever} (${lObj.nameEn})`,
+        `- Terminal: ${state.terminal || 'Blank'} (${tObj.nameEn})`,
+        `- Circuit Code: ${cObj.code}${cObj.star ? '*' : ''} [Keyway: ${cObj.keyway} | Center: ${cObj.center} | Opp: ${cObj.opp}]`,
+        `- Pull-to-Unlock: ${state.lever === 'L' ? `Type ${ptuObj.code} (${ptuObj.nameEn})` : 'N/A'}`,
+        `- Mounting Bushing: ${state.bushing || 'Blank'} (${bushObj.nameEn})`,
+      ];
+
+      if (state.accessories.length > 0) {
+        lines.push(`--------------------------------------------------`);
+        lines.push(`Optional Accessories:`);
+        state.accessories.forEach(code => {
+          const a = ACCESSORY_OPTIONS.find(x => x.code === code);
+          lines.push(`- ${a.code}: ${a.nameEn}`);
+        });
+      }
+
+      lines.push(`--------------------------------------------------`);
+      lines.push(`Ratings: 20A 6-30Vdc / 20(8)A 125-250Vac | IP69K | UL 1054 & UL 61058-1`);
+      return lines.join('\n');
+    }
+
+    function copyPartNumber() {
+      const { fullPartNumber } = buildPartNumberData();
+      copyTextToClipboard(fullPartNumber);
+      showToast(I18N[state.lang].copiedPnToast);
+    }
+
+    function copyFullSpec() {
+      const specText = buildFormattedSpecText();
+      copyTextToClipboard(specText);
+      showToast(I18N[state.lang].copiedBomToast);
+    }
+
+    function openRfqEmail() {
+      const { fullPartNumber } = buildPartNumberData();
+      const specText = buildFormattedSpecText();
+      const subject = encodeURIComponent(`RFQ Inquiry: MGSwitches ${fullPartNumber}`);
+      const body = encodeURIComponent(
+        `Hello MGSwitches Sales Team,\n\n` +
+        `I would like to request a quotation and lead time for the following configured switch:\n\n` +
+        `${specText}\n\n` +
+        `Estimated Quantity / EAU: [Please enter quantity]\n` +
+        `Target Application: [e.g., Marine / Construction / Agricultural / Industrial]\n` +
+        `Company & Contact Info:\n`
+      );
+      window.location.href = `mailto:support@mgswitches.com?subject=${subject}&body=${body}`;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll(false);
+    });
+  </script>
+</body>
+</html>
